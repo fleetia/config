@@ -98,9 +98,9 @@ try {
   assert(!existsSync(join(consumer, "node_modules/.bin/oxfmt")));
   assert.match(
     run([pnpm, "exec", "fleetia-config", "lint", "--version"]),
-    /1\.81\.0/
+    /1\.97\.0/
   );
-  assert.match(run([cli, "format", "--version"]), /0\.66\.0/);
+  assert.match(run([cli, "format", "--version"]), /0\.82\.0/);
   assert.match(run([cli, "unknown"], consumer, 2), /Unknown command/);
 
   write(
