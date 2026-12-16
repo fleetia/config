@@ -10,8 +10,7 @@ package, select a preset, and keep project-specific settings in the consumer.
 The package provides lint and format commands; each project retains its own
 build, typecheck, and test commands.
 
-Version 2 is being prepared for GitHub Packages. Installation instructions below
-apply after release; `1.0.0` remains on npmjs.
+Install v2 from GitHub Packages. The npmjs registry still serves `1.0.0`.
 
 ## Install
 
@@ -35,10 +34,10 @@ migration before switching the scope. npm does not fall back to npmjs for
 packages missing from GitHub Packages.
 
 ```bash
-pnpm add -D @fleetia/config@^2.0.0
+pnpm add -D @fleetia/config@^2.0.1
 ```
 
-Oxlint and Oxfmt are bundled at the versions in [package.json](package.json).
+Oxlint and Oxfmt are bundled with the installed version of `@fleetia/config`.
 Install `typescript` separately for `tsc`, along with required type packages such
 as `@types/node` or `@types/react`.
 
@@ -165,7 +164,6 @@ CI covers Node 22.18.0 with TypeScript 5.9.3 and Node 24 with TypeScript 7.0.2.
 
 The [release workflow](.github/workflows/release.yml) runs on `v*` tags, rejects
 version mismatches with `package.json`, checks the package, and publishes a packed
-tarball to GitHub Packages. Pushing a release tag is a publication action; these
-repository changes alone do not publish version 2. After the first publication,
-verify visibility and consumer access in GitHub. `publishConfig.access` does not
-replace checking those settings.
+tarball to GitHub Packages. Pushing a release tag triggers publication.
+After publishing, verify package visibility and consumer access in GitHub.
+`publishConfig.access` does not replace checking those settings.
